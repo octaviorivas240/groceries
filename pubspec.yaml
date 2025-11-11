@@ -1,0 +1,47 @@
+name: groceries
+description: App de supermercado con Flutter - México 2025
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.3.2
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.4        # ← Agregado
+  flutter_native_splash: ^2.4.7          # ← Agregado
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/images/bag.png
+    - assets/icon/app_icon.png          
+    - assets/splash/splash_logo.png          
+
+flutter_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/icon/app_icon.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#FF9800"   
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"  
+
+flutter_native_splash:
+  color: "#FF9800"                    
+  image: assets/splash/splash.png
+  android: true
+  ios: true
+  web: false
+
+ 
+  fill: true

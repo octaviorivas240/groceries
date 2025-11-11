@@ -11,26 +11,20 @@ class SnackScreen extends StatefulWidget {
 
 class _SnackScreenState extends State<SnackScreen>
     with SingleTickerProviderStateMixin {
-  // Índice seleccionado
   int _selectedIndex = 2;
-
-  // Animación
   late AnimationController _animationController;
   late Animation<double> _fadeAnimation;
 
   @override
   void initState() {
     super.initState();
-
     _animationController = AnimationController(
       duration: const Duration(milliseconds: 800),
       vsync: this,
     );
-
     _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(parent: _animationController, curve: Curves.easeInOut),
     );
-
     _animationController.forward();
   }
 
@@ -40,10 +34,8 @@ class _SnackScreenState extends State<SnackScreen>
     super.dispose();
   }
 
-  /// Navegación
   void _onNavTap(int index) {
     setState(() => _selectedIndex = index);
-
     switch (index) {
       case 0:
         ScaffoldMessenger.of(context).showSnackBar(
@@ -84,11 +76,9 @@ class _SnackScreenState extends State<SnackScreen>
         actions: [
           IconButton(
             icon: const Icon(Icons.shopping_cart_outlined, color: Colors.white),
-            onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Carrito - Próximamente')),
-              );
-            },
+            onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Carrito - Próximamente')),
+            ),
           ),
         ],
       ),
@@ -120,8 +110,8 @@ class _SnackScreenState extends State<SnackScreen>
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
+                      children: const [
+                        Text(
                           '¡Snacks 100% mexicanos!',
                           style: TextStyle(
                             fontSize: 18,
@@ -129,13 +119,10 @@ class _SnackScreenState extends State<SnackScreen>
                             color: Colors.white,
                           ),
                         ),
-                        const SizedBox(height: 6),
-                        const Text(
-                          'Papitas, frituras y más desde 10',
-                          style: TextStyle(
-                            fontSize: 15,
-                            color: Colors.white,
-                          ),
+                        SizedBox(height: 6),
+                        Text(
+                          'Papitas, frituras y más desde \$10',
+                          style: TextStyle(fontSize: 15, color: Colors.white),
                         ),
                       ],
                     ),
@@ -156,7 +143,6 @@ class _SnackScreenState extends State<SnackScreen>
               ),
             ),
 
-            // Título
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 20),
               child: Align(
@@ -174,7 +160,6 @@ class _SnackScreenState extends State<SnackScreen>
 
             const SizedBox(height: 16),
 
-            // Lista de snacks
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -217,13 +202,10 @@ class _SnackScreenState extends State<SnackScreen>
           ],
         ),
       ),
-
-      // Barra inferior
       bottomNavigationBar: _buildBottomNav(),
     );
   }
 
-  /// Tarjeta de snack con nivel de picante
   Widget _buildSnackCard({
     required String title,
     required String price,
@@ -247,7 +229,6 @@ class _SnackScreenState extends State<SnackScreen>
       ),
       child: Row(
         children: [
-          // Icono
           Container(
             width: 70,
             height: 70,
@@ -255,14 +236,9 @@ class _SnackScreenState extends State<SnackScreen>
               color: color.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(16),
             ),
-            child: Icon(
-              icon,
-              color: color,
-              size: 36,
-            ),
+            child: Icon(icon, color: color, size: 36),
           ),
           const SizedBox(width: 16),
-          // Info
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -302,25 +278,19 @@ class _SnackScreenState extends State<SnackScreen>
               ],
             ),
           ),
-          // Botón agregar
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
               color: Colors.orange,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Icon(
-              Icons.add,
-              color: Colors.white,
-              size: 20,
-            ),
+            child: const Icon(Icons.add, color: Colors.white, size: 20),
           ),
         ],
       ),
     );
   }
 
-  /// Barra de navegación inferior
   Widget _buildBottomNav() {
     return Container(
       decoration: BoxDecoration(
@@ -353,7 +323,6 @@ class _SnackScreenState extends State<SnackScreen>
   }
 }
 
-// Widget separado para permitir const
 class _NavItem extends StatelessWidget {
   final IconData icon;
   final String label;

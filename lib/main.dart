@@ -9,6 +9,8 @@ import 'screens/dulceria_screen.dart';
 import 'screens/panaderia_screen.dart';
 import 'screens/snack_screen.dart';
 import 'screens/dulces_especiales_screen.dart';
+import 'screens/bebidas_screen.dart'; // NUEVA
+import 'screens/abarrotes_screen.dart'; // NUEVA
 
 void main() {
   runApp(const GroceriesApp());
@@ -45,6 +47,8 @@ class GroceriesApp extends StatelessWidget {
         '/panaderia': (context) => const PanaderiaScreen(),
         '/snack': (context) => const SnackScreen(),
         '/dulces': (context) => const DulcesEspecialesScreen(),
+        '/bebidas': (context) => const BebidasScreen(), // NUEVA
+        '/abarrotes': (context) => const AbarrotesScreen(), // NUEVA
       },
       // Ruta 404
       onUnknownRoute: (settings) {

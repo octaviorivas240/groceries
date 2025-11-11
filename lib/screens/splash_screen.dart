@@ -11,7 +11,6 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
-  // Controlador de animación
   late AnimationController _controller;
   late Animation<double> _fadeAnimation;
   late Animation<double> _scaleAnimation;
@@ -20,25 +19,19 @@ class _SplashScreenState extends State<SplashScreen>
   void initState() {
     super.initState();
 
-    // Inicializar controlador de animación
     _controller = AnimationController(
       duration: const Duration(milliseconds: 2000),
       vsync: this,
     );
 
-    // Animación de desvanecimiento (fade in)
-    _fadeAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
 
-    // Animación de escala (zoom suave)
-    _scaleAnimation = Tween<double>(
-      begin: 0.8,
-      end: 1.0,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.elasticOut));
+    _scaleAnimation = Tween<double>(begin: 0.8, end: 1.0).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.elasticOut),
+    );
 
-    // Iniciar animación
     _controller.forward();
 
     // Navegar al login después de 3 segundos
@@ -76,12 +69,11 @@ class _SplashScreenState extends State<SplashScreen>
                     height: 140,
                     fit: BoxFit.contain,
                     errorBuilder: (context, error, stackTrace) {
-                      // Si no carga la imagen, muestra un ícono
                       return Container(
                         width: 140,
                         height: 140,
                         decoration: BoxDecoration(
-                          color: Colors.orange.shade50,
+                          color: Colors.orange.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(30),
                         ),
                         child: Icon(
@@ -133,9 +125,10 @@ class _SplashScreenState extends State<SplashScreen>
                   width: 50,
                   height: 50,
                   child: CircularProgressIndicator(
-                    valueColor: AlwaysStoppedAnimation<Color>(Colors.orange),
+                    valueColor:
+                        const AlwaysStoppedAnimation<Color>(Colors.orange),
                     strokeWidth: 4.5,
-                    backgroundColor: Colors.orange.shade100,
+                    backgroundColor: Colors.orange.withValues(alpha: 0.2),
                   ),
                 ),
               ],

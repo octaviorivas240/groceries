@@ -11,26 +11,20 @@ class DulcesEspecialesScreen extends StatefulWidget {
 
 class _DulcesEspecialesScreenState extends State<DulcesEspecialesScreen>
     with SingleTickerProviderStateMixin {
-  // Índice seleccionado
   int _selectedIndex = 2;
-
-  // Animación de entrada
   late AnimationController _animationController;
   late Animation<double> _fadeAnimation;
 
   @override
   void initState() {
     super.initState();
-
     _animationController = AnimationController(
       duration: const Duration(milliseconds: 900),
       vsync: this,
     );
-
     _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(parent: _animationController, curve: Curves.easeInOut),
     );
-
     _animationController.forward();
   }
 
@@ -40,10 +34,8 @@ class _DulcesEspecialesScreenState extends State<DulcesEspecialesScreen>
     super.dispose();
   }
 
-  /// Navegación
   void _onNavTap(int index) {
     setState(() => _selectedIndex = index);
-
     switch (index) {
       case 0:
         ScaffoldMessenger.of(context).showSnackBar(
@@ -84,11 +76,9 @@ class _DulcesEspecialesScreenState extends State<DulcesEspecialesScreen>
         actions: [
           IconButton(
             icon: const Icon(Icons.shopping_cart_outlined, color: Colors.white),
-            onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Carrito - Próximamente')),
-              );
-            },
+            onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Carrito - Próximamente')),
+            ),
           ),
         ],
       ),
@@ -96,7 +86,7 @@ class _DulcesEspecialesScreenState extends State<DulcesEspecialesScreen>
         opacity: _fadeAnimation,
         child: Column(
           children: [
-            // Banner premium
+            // Banner
             Container(
               margin: const EdgeInsets.all(16),
               padding: const EdgeInsets.symmetric(vertical: 22, horizontal: 18),
@@ -109,7 +99,7 @@ class _DulcesEspecialesScreenState extends State<DulcesEspecialesScreen>
                 borderRadius: BorderRadius.circular(22),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.purple.withOpacity(0.3),
+                    color: Colors.purple.withValues(alpha: 0.3),
                     blurRadius: 18,
                     offset: const Offset(0, 8),
                   ),
@@ -120,7 +110,7 @@ class _DulcesEspecialesScreenState extends State<DulcesEspecialesScreen>
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
+                      children: const [
                         Text(
                           '¡Edición Limitada!',
                           style: TextStyle(
@@ -129,12 +119,12 @@ class _DulcesEspecialesScreenState extends State<DulcesEspecialesScreen>
                             color: Colors.white,
                           ),
                         ),
-                        const SizedBox(height: 8),
+                        SizedBox(height: 8),
                         Text(
                           'Dulces artesanales y exclusivos',
                           style: TextStyle(
                             fontSize: 15,
-                            color: Colors.white.withOpacity(0.95),
+                            color: Colors.white,
                           ),
                         ),
                       ],
@@ -143,22 +133,18 @@ class _DulcesEspecialesScreenState extends State<DulcesEspecialesScreen>
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.2),
+                      color: Colors.white.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(14),
                     ),
-                    child: const Icon(
-                      Icons.star,
-                      color: Colors.yellow,
-                      size: 34,
-                    ),
+                    child:
+                        const Icon(Icons.star, color: Colors.yellow, size: 34),
                   ),
                 ],
               ),
             ),
 
-            // Título
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20),
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
@@ -166,7 +152,7 @@ class _DulcesEspecialesScreenState extends State<DulcesEspecialesScreen>
                   style: TextStyle(
                     fontSize: 21,
                     fontWeight: FontWeight.bold,
-                    color: Colors.grey.shade800,
+                    color: Colors.black87,
                   ),
                 ),
               ),
@@ -174,7 +160,6 @@ class _DulcesEspecialesScreenState extends State<DulcesEspecialesScreen>
 
             const SizedBox(height: 16),
 
-            // Lista de dulces especiales
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -221,13 +206,10 @@ class _DulcesEspecialesScreenState extends State<DulcesEspecialesScreen>
           ],
         ),
       ),
-
-      // Barra inferior
       bottomNavigationBar: _buildBottomNav(),
     );
   }
 
-  /// Tarjeta especial con badge
   Widget _buildSpecialCard({
     required String title,
     required String price,
@@ -243,7 +225,7 @@ class _DulcesEspecialesScreenState extends State<DulcesEspecialesScreen>
         borderRadius: BorderRadius.circular(22),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withValues(alpha: 0.1),
             blurRadius: 16,
             offset: const Offset(0, 6),
           ),
@@ -255,7 +237,6 @@ class _DulcesEspecialesScreenState extends State<DulcesEspecialesScreen>
         children: [
           Row(
             children: [
-              // Badge
               Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -273,24 +254,18 @@ class _DulcesEspecialesScreenState extends State<DulcesEspecialesScreen>
                 ),
               ),
               const Spacer(),
-              // Icono
               Container(
                 width: 60,
                 height: 60,
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.15),
+                  color: color.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: Icon(
-                  icon,
-                  color: color,
-                  size: 32,
-                ),
+                child: Icon(icon, color: color, size: 32),
               ),
             ],
           ),
           const SizedBox(height: 16),
-          // Título
           Text(
             title,
             style: const TextStyle(
@@ -300,7 +275,6 @@ class _DulcesEspecialesScreenState extends State<DulcesEspecialesScreen>
             ),
           ),
           const SizedBox(height: 6),
-          // Descripción
           Text(
             description,
             style: TextStyle(
@@ -310,7 +284,6 @@ class _DulcesEspecialesScreenState extends State<DulcesEspecialesScreen>
             ),
           ),
           const SizedBox(height: 12),
-          // Precio y botón
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -328,11 +301,7 @@ class _DulcesEspecialesScreenState extends State<DulcesEspecialesScreen>
                   color: Colors.orange,
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: const Icon(
-                  Icons.add,
-                  color: Colors.white,
-                  size: 22,
-                ),
+                child: const Icon(Icons.add, color: Colors.white, size: 22),
               ),
             ],
           ),
@@ -341,71 +310,81 @@ class _DulcesEspecialesScreenState extends State<DulcesEspecialesScreen>
     );
   }
 
-  /// Color del badge según texto
   Color _getBadgeColor(String badge) {
-    switch (badge) {
-      case 'Nuevo':
-        return Colors.blue.shade600;
-      case 'Picante':
-        return Colors.red.shade600;
-      case 'Clásico':
-        return Colors.orange.shade600;
-      case 'Saludable':
-        return Colors.green.shade600;
-      default:
-        return Colors.grey.shade600;
-    }
+    return switch (badge) {
+      'Nuevo' => Colors.blue.shade600,
+      'Picante' => Colors.red.shade600,
+      'Clásico' => Colors.orange.shade600,
+      'Saludable' => Colors.green.shade600,
+      _ => Colors.grey.shade600,
+    };
   }
 
-  /// Barra de navegación
   Widget _buildBottomNav() {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.08),
+            color: Colors.black.withValues(alpha: 0.08),
             blurRadius: 20,
             offset: const Offset(0, -2),
           ),
         ],
       ),
-      child: SafeArea(
+      child: const SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 12),
+          padding: EdgeInsets.symmetric(vertical: 12),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              _navItem(Icons.location_on_outlined, 'Pedidos', 0),
-              _navItem(Icons.favorite_border, 'Favoritos', 1),
-              _navItem(Icons.home, 'Inicio', 2, selected: true),
-              _navItem(Icons.person_outline, 'Perfil', 3),
+              _NavItem(
+                  icon: Icons.location_on_outlined, label: 'Pedidos', index: 0),
+              _NavItem(
+                  icon: Icons.favorite_border, label: 'Favoritos', index: 1),
+              _NavItem(icon: Icons.home, label: 'Inicio', index: 2),
+              _NavItem(icon: Icons.person_outline, label: 'Perfil', index: 3),
             ],
           ),
         ),
       ),
     );
   }
+}
 
-  /// Ítem de navegación
-  Widget _navItem(IconData icon, String label, int index,
-      {bool selected = false}) {
+class _NavItem extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final int index;
+
+  const _NavItem({
+    required this.icon,
+    required this.label,
+    required this.index,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final state =
+        context.findAncestorStateOfType<_DulcesEspecialesScreenState>()!;
+    final bool isSelected = state._selectedIndex == index;
+
     return GestureDetector(
-      onTap: () => _onNavTap(index),
+      onTap: () => state._onNavTap(index),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
             padding: const EdgeInsets.all(8),
-            decoration: selected
+            decoration: isSelected
                 ? BoxDecoration(
-                    color: Colors.orange.withOpacity(0.15),
+                    color: Colors.orange.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(12),
                   )
                 : null,
             child: Icon(
               icon,
-              color: selected ? Colors.orange : Colors.grey.shade600,
+              color: isSelected ? Colors.orange : Colors.grey.shade600,
               size: 26,
             ),
           ),
@@ -413,9 +392,9 @@ class _DulcesEspecialesScreenState extends State<DulcesEspecialesScreen>
           Text(
             label,
             style: TextStyle(
-              color: selected ? Colors.orange : Colors.grey.shade600,
+              color: isSelected ? Colors.orange : Colors.grey.shade600,
               fontSize: 12,
-              fontWeight: selected ? FontWeight.bold : FontWeight.w500,
+              fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
             ),
           ),
         ],
